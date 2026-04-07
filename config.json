@@ -13,10 +13,30 @@
     "trading_mode": "spot",
     "telegram": {
         "enabled": true,
-        "token": "8319051258:AAH1o9jnjLuh-B9hcYCIEiNCZrLru5WlFGw",
-        "chat_id": "999440739"
+        "token": "",
+        "chat_id": ""
     },
     "pairlists": [
-        {"method": "StaticPairList", "pairs": ["AAPL/USD", "MSFT/USD", "GOOGL/USD", "TSLA/USD", "AMZN/USD"]}
+        {
+            "method": "VolumePairList",
+            "number_assets": 50,
+            "sort_key": "quoteVolume",
+            "refresh_period": 1800
+        },
+        {
+            "method": "PercentChangePairList",
+            "number_assets": 20,
+            "min_value": 3.0,
+            "refresh_period": 1800
+        },
+        {
+            "method": "PriceFilter",
+            "min_price": 0.5,
+            "max_price": 10.0
+        },
+        {
+            "method": "SpreadFilter",
+            "max_spread_ratio": 0.01
+        }
     ]
 }
