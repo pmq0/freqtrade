@@ -6,6 +6,4 @@ services:
     restart: unless-stopped
     volumes:
       - ./user_data:/freqtrade/user_data
-    command: >
-      trade
-      --config /freqtrade/user_data/config.json
+    command: trade --config /freqtrade/user_data/config.json
