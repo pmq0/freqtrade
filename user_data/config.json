@@ -1,0 +1,42 @@
+{
+    "max_open_trades": 5,
+    "stake_currency": "USD",
+    "stake_amount": 100,
+    "tradable_balance_ratio": 0.99,
+    "dry_run": true,
+    "dry_run_wallet": 1000,
+    "cancel_open_orders_on_exit": false,
+    "timeframe": "5m",
+    "dataformat_ohlcv": "json",
+    "exit_profit_only": false,
+    "ignore_roi_if_entry_signal": false,
+    "trading_mode": "spot",
+    "telegram": {
+        "enabled": true,
+        "token": "",
+        "chat_id": ""
+    },
+    "pairlists": [
+        {
+            "method": "VolumePairList",
+            "number_assets": 50,
+            "sort_key": "quoteVolume",
+            "refresh_period": 1800
+        },
+        {
+            "method": "PercentChangePairList",
+            "number_assets": 20,
+            "min_value": 3.0,
+            "refresh_period": 1800
+        },
+        {
+            "method": "PriceFilter",
+            "min_price": 0.5,
+            "max_price": 10.0
+        },
+        {
+            "method": "SpreadFilter",
+            "max_spread_ratio": 0.01
+        }
+    ]
+}
